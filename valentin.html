@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mi Amor ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9acb, #ffd1e8);
+        overflow-x: hidden;
+    }
+
+    /* Fondo de corazones */
+    .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255, 0, 102, 0.6);
+        font-size: 20px;
+        animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(100vh) scale(0.8); opacity:1; }
+        to { transform: translateY(-10vh) scale(1.2); opacity:0; }
+    }
+
+    /* Contenedor principal */
+    .container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    section {
+        padding: 50px 0;
+    }
+
+    h1, h2 {
+        color: #b30059;
+    }
+
+    /* Botón música fijo */
+    .music-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: #ff4d88;
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+
+    .music-btn:hover {
+        background: #e6005c;
+    }
+
+    /* Carrusel 3D */
+    .carousel-container {
+        perspective: 1000px;
+        width: 300px;
+        height: 300px;
+        margin: 40px auto;
+        position: relative;
+    }
+
+    .carousel-3d {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        transform-style: preserve-3d;
+        animation: rotate 60s infinite linear;
+    }
+
+    .carousel-3d.reverse {
+        animation: rotateReverse 60s infinite linear;
+    }
+
+    .carousel-3d img {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        left: 50%;
+        top: 50%;
+        transform-style: preserve-3d;
+
+        /* Marco negro */
+        background: white;
+        padding: 10px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        border: 4px solid black;
+    }
+
+    @keyframes rotate {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(360deg); }
+    }
+
+    @keyframes rotateReverse {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(-360deg); }
+    }
+
+    /* Foto antes del contador con borde negro */
+    .photo-before-counter {
+        width: 300px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        margin: 20px auto;
+        border: 4px solid black;
+    }
+
+    /* Contador */
+    .counter-box {
+        background: #ffe6f0;
+        display: inline-block;
+        padding: 20px 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        font-size: 20px;
+        margin-top: 20px;
+        color: #800040;
+        font-weight: bold;
+    }
+
+    /* Carta */
+    .envelope {
+        width: 200px;
+        height: 130px;
+        background: #ff4d88;
+        margin: 40px auto;
+        position: relative;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: transform 0.3s;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 100px solid transparent;
+        border-right: 100px solid transparent;
+        border-top: 65px solid #ff80aa;
+    }
+
+    .letter {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: none;
+        text-align: left;
+        white-space: pre-line;
+    }
+</style>
+</head>
+<body>
+
+<audio id="music" src="Ed Sheeran - Photograph (Official Lyric Video).mp3"></audio>
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <h1>🌷Para la mujer del mundo🌷</h1>
+    <p>Eres lo más importante en mi vida, porque contigo todo tiene sentido.</p>
+
+    <!-- Primer Carrusel 3D -->
+    <div class="carousel-container">
+        <div class="carousel-3d" id="carousel3d">
+            <img src="Captura de pantalla 2025-11-03 172348.png">
+            <img src="IMG_20250906_141005.jpg">
+            <img src="IMG_20251206_112415.jpg">
+            <img src="IMG_20251206_150041.jpg">
+            <img src="IMG_20251212_142519.jpg">
+            <img src="IMG_20251215_182213.jpg">
+            <img src="IMG_20251219_210012.jpg">
+            <img src="IMG_20251220_173515.jpg">
+            <img src="IMG_20260128_105001.jpg">
+        </div>
+    </div>
+
+    <!-- Segundo Carrusel 3D (sentido contrario) -->
+    <div class="carousel-container">
+        <div class="carousel-3d reverse" id="carousel3d-2">
+        
+        </div>
+    </div>
+
+    <!-- Foto antes del contador -->
+    <img src="IMG_20251206_145051.jpg" class="photo-before-counter" alt="Nuestra foto">
+
+    <!-- Contador -->
+    <section>
+        <h2>Tiempo que llevamos juntos ⏳</h2>
+        <div class="counter-box" id="counter">Cargando...</div>
+    </section>
+
+    <!-- Carta -->
+    <section>
+        <h2>Tengo una carta para ti 💌</h2>
+        <div class="envelope" onclick="toggleLetter()"></div>
+        <div class="letter" id="letter">
+Mi Brujichi:
+
+
+Hoy no es un día cualquiera, porque es una excusa perfecta para recordarte lo mucho que significas para mí. 
+Desde que llegaste a mi vida, todo se volvió más bonito: las mañanas tienen más luz, las noches más calma y los días más sentido.
+Me encanta tu forma de sonreír, la manera en que haces que hasta los momentos simples se vuelvan especiales, y cómo, sin darte cuenta,
+logras que mi corazón se sienta en casa cuando estoy contigo. Contigo aprendí que el amor no solo se dice, se cuida, se construye y se elige todos los días.
+
+Gracias por tu paciencia, por tu cariño, por tu apoyo y por cada abrazo que me devuelve la paz. Prometo seguir caminando a tu lado, celebrando tus logros, 
+sosteniéndote en los días difíciles y amándote incluso en los silencios.
+No sé qué nos traerá el futuro, pero sí sé algo con certeza: quiero vivirlo contigo. Hoy, mañana y todos los días que vengan.
+
+Feliz San Valentín, mi chuletita.
+Te amo más de lo que las palabras pueden explicar.
+
+💜Te quiero, Te adoro y Te amo🖤
+        </div>
+    </section>
+
+</div>
+
+<!-- Botón de música fijo -->
+<button class="music-btn" onclick="playMusic()">▶ Reproducir música</button>
+
+<script>
+    // Música
+    const music = document.getElementById("music");
+    function playMusic() { music.play(); }
+
+    // Corazones
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 300);
+
+    // Primer Carrusel 3D
+    const carousel = document.getElementById("carousel3d");
+    const images = carousel.querySelectorAll("img");
+    const total = images.length;
+    const radius = 350;
+    images.forEach((img, i) => {
+        const angle = (360 / total) * i;
+        img.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${radius}px)`;
+    });
+
+    // Segundo Carrusel 3D
+    const carousel2 = document.getElementById("carousel3d-2");
+    const images2 = carousel2.querySelectorAll("img");
+    const total2 = images2.length;
+    const radius2 = 350;
+    images2.forEach((img, i) => {
+        const angle = (360 / total2) * i;
+        img.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${radius2}px)`;
+    });
+
+    // Contador
+    const startDate = new Date(2025,10,21); // CAMBIA ESTA FECHA
+    function updateCounter() {
+        const now = new Date();
+        let diff = now - startDate;
+        const seconds = Math.floor(diff/1000)%60;
+        const minutes = Math.floor(diff/(1000*60))%60;
+        const hours = Math.floor(diff/(1000*60*60))%24;
+        const days = Math.floor(diff/(1000*60*60*24));
+        document.getElementById("counter").innerText =
+            `${days} días, ${hours} horas, ${minutes} minutos, ${seconds} segundos`;
+    }
+    setInterval(updateCounter,1000);
+    updateCounter();
+
+    // Carta
+    function toggleLetter() {
+        const letter = document.getElementById("letter");
+        letter.style.display = (letter.style.display==="block")?"none":"block";
+    }
+</script>
+
+</body>
+</html>
